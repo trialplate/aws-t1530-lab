@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Lab secrets - never commit
+.env
+*.csv
+credentials*
+lab-data/
+docs/*.pdf
+.claude/settings.local.json
+.DS_Store
+allowlist.json
+CLAUDE.local.md
+mutations.txt

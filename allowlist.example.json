@@ -1,0 +1,3 @@
+{
+    "arn:aws:sts::111122223333:assumed-role/ExampleAdminRole/example-session": "Example: admin console session via Identity Center"
+}
