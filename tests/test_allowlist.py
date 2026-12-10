@@ -1,5 +1,3 @@
-# TODO: rewrite every comment in this file in my own words. Claude wrote them as study notes.
-#
 # What this file tests: the allow-list.
 #   A rows: matching. The right identity (exact ARN) is suppressed, and nothing else is.
 #   L rows: loading. A missing or broken allow-list FILE gives a WARN on stderr, no crash,

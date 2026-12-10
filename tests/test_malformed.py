@@ -1,5 +1,3 @@
-# TODO: rewrite every comment in this file in my own words. Claude wrote them as study notes.
-#
 # What this file tests: damaged input. Broken files, broken records, missing fields.
 # The script must never crash on bad data: it skips what it can't use (and counts it),
 # and still alerts on what it can, printing "unknown" where a field is missing.
@@ -71,7 +69,7 @@ def as_gz(obj):
 #   2. alerts:    how many alert lines (starting "GetObject " / "ListObjects ") must be printed
 #   3. must_show: text that must appear somewhere in stdout ([] = nothing extra to check)
 #   4. tallies:   the four summary numbers (suppressed, duplicates, bad files, bad records)   
-#   Every row runs with an EMPTY allow-list (decision 11), so nothing here depends on the    
+#   Every row runs with an EMPTY allow-list, so nothing here depends on the    
 #   real local allowlist.json and nothing is ever suppressed. 
 CASES = {
     # Control: one good record, 1 alert, nothing skipped. Proves the setup works; if this
@@ -110,16 +108,16 @@ CASES = {
     "14 duplicate":       ({"a.json": as_json({"Records": [good_getobject(), good_getobject()]})}, 1, [], (0, 1, 0, 0)),
     # a.json is broken, b.json is good: one bad file must not stop the run.
     "15 bad then good":   ({"a.json": b'{"Records": [', "b.json": as_json({"Records": [good_getobject()]})}, 1, [], (0, 0, 1, 0)),
-    # 16-17 (gap B, decision 8): ListObjects twins of rows 10 and 11. Each changes only the
+    # 16-17 (gap B): ListObjects twins of rows 10 and 11. Each changes only the
     # event name, so if 10 passes and 16 fails, the bug is in the ListObjects path.
-    "16 LO no eventTime": ({"a.json": as_json({"Records": [without("eventTime", make=good_listobjects)]})}, 1, ["unknown"], (0, 0, 0, 0)),   # unchanged
-    "17 LO identity null": ({"a.json": as_json({"Records": [good_listobjects(userIdentity=None)]})}, 1, ["unknown"], (0, 0, 0, 0)),   # unchanged
-    "18 gz only":         ({"a.json.gz": as_gz({"Records": [good_getobject()]})}, 1, [], (0, 0, 0, 0)),                                # NEW
-    "19 json+gz twin":    ({"a.json": as_json({"Records": [good_getobject()]}), "a.json.gz": as_gz({"Records": [good_getobject()]})}, 1, [], (0, 1, 0, 0)),   # NEW
-    "20 mixed folder":    ({"a.json": as_json({"Records": [good_getobject()]}), "b.json.gz": as_gz({"Records": [good_getobject(eventID="33333333-3333-3333-3333-333333333333")]})}, 2, [], (0, 0, 0, 0)),   # NEW
-    "21 renamed copy":    ({"a.json": as_json({"Records": [good_getobject()]}), "a-copy.json": as_json({"Records": [good_getobject()]})}, 1, [], (0, 1, 0, 0)),   # NEW
-    "22 ignored names":   ({"notes.txt": as_json({"Records": [good_getobject()]}), "a.json.bak": as_json({"Records": [good_getobject()]}), "a.gz": as_gz({"Records": [good_getobject()]})}, 0, [], (0, 0, 0, 0)),   # NEW
-}                                                                                                                                     # unchanged
+    "16 LO no eventTime": ({"a.json": as_json({"Records": [without("eventTime", make=good_listobjects)]})}, 1, ["unknown"], (0, 0, 0, 0)),
+    "17 LO identity null": ({"a.json": as_json({"Records": [good_listobjects(userIdentity=None)]})}, 1, ["unknown"], (0, 0, 0, 0)),
+    "18 gz only":         ({"a.json.gz": as_gz({"Records": [good_getobject()]})}, 1, [], (0, 0, 0, 0)),
+    "19 json+gz twin":    ({"a.json": as_json({"Records": [good_getobject()]}), "a.json.gz": as_gz({"Records": [good_getobject()]})}, 1, [], (0, 1, 0, 0)),
+    "20 mixed folder":    ({"a.json": as_json({"Records": [good_getobject()]}), "b.json.gz": as_gz({"Records": [good_getobject(eventID="33333333-3333-3333-3333-333333333333")]})}, 2, [], (0, 0, 0, 0)),
+    "21 renamed copy":    ({"a.json": as_json({"Records": [good_getobject()]}), "a-copy.json": as_json({"Records": [good_getobject()]})}, 1, [], (0, 1, 0, 0)),
+    "22 ignored names":   ({"notes.txt": as_json({"Records": [good_getobject()]}), "a.json.bak": as_json({"Records": [good_getobject()]}), "a.gz": as_gz({"Records": [good_getobject()]})}, 0, [], (0, 0, 0, 0)),
+}
 
 
 # parametrize: run test_malformed once per row. Each row's 4 columns arrive as the 4 names
@@ -134,7 +132,7 @@ def test_malformed(tmp_path, files, alerts, must_show, tallies):
     logs.mkdir()
     for name, content in files.items():
         (logs / name).write_bytes(content)
-    # An empty allow-list for this row only (decision 11): "{}" is a valid JSON object
+    # An empty allow-list for this row only: "{}" is a valid JSON object
     # with no entries, so it loads without a WARN and suppresses nothing.
     allow_file = tmp_path / "allowlist.json"
     allow_file.write_text("{}")
