@@ -1,4 +1,4 @@
-#Imports the json module, which allows files of this type to be rea/parsed
+#Imports the json module, which allows files of this type to be read/parsed
 #Imports sys, gzip and pathlib modules
 #Sys for interpretor calls, pathlib for handling paths as objects, and gzip for .json.gz log handling 
 #os for reading environment variables (ALLOWED_ARNS_FILE picks the allow-list json file)

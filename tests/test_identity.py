@@ -1,9 +1,7 @@
 #Checks the "who" column (3rd word of each alert line)
 #Two events, two different identities, one log file: 
-#   GetObject by IAM user "fake-dev" -> must print fake_deve
+#   GetObject by IAM user "fake-dev" -> must print fake-dev
 #   ListObjects by anonymous -> line must say anonymous 
-# Different identities, so a line showing the wrong person can't pass into the script by accident. 
-#Added because mutation M4 (lack of proper account type passed to who()) broke this column unnoticed, and the merger of the find_getobject and find_listobject rewrites this 
 
 
 import json
